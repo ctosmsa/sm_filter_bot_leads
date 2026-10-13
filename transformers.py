@@ -97,6 +97,38 @@ def transform_sm_general_insta_bot(data):
         "countryPhoneCode": phone_data["CountryCode"]
     }
 
+def transform_sm_expo_kochi(data): 
+
+    phone_data = process_phone(data.get("phone"))
+
+    return {
+        "name": clean(data.get("name")),
+        "Email": clean(data.get("email")).lower(),
+        "Phone": phone_data["Phone"],
+        "DesiredCourse": "",
+        "NearestBranch": clean(data.get("location")),
+        "Remarks": f"CountryCode: {phone_data['CountryCode']}",
+        "label": "15629",
+        "tag": "",
+        "countryPhoneCode": phone_data["CountryCode"]
+    }
+
+def transform_sm_expo_kottayam(data): 
+
+    phone_data = process_phone(data.get("phone"))
+
+    return {
+        "name": clean(data.get("name")),
+        "Email": clean(data.get("email")).lower(),
+        "Phone": phone_data["Phone"],
+        "DesiredCourse": "",
+        "NearestBranch": clean(data.get("location")),
+        "Remarks": f"CountryCode: {phone_data['CountryCode']}",
+        "label": "15630",
+        "tag": "",
+        "countryPhoneCode": phone_data["CountryCode"]
+    }
+
 def transform_meta_instant_forms(data):
 
     phone_data = process_phone(data.get("phone"))
@@ -156,5 +188,11 @@ def get_transformer(source):
 
     if source == "meta_instant_forms":
         return transform_meta_instant_forms
+
+    if source == "sm_expo_kochi":
+        return transform_sm_expo_kochi
+
+    if source == "sm_expo_kottayam":
+        return transform_sm_expo_kottayam
 
     return None

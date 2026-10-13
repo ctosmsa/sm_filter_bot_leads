@@ -78,7 +78,7 @@ async def receive_lead(request: Request):
     try:
 
         # ✅ IMPORTANT CHANGE
-        await send_to_mis(payload)
+        mis_response = await send_to_mis(payload)
 
     except Exception as e:
 
@@ -94,5 +94,6 @@ async def receive_lead(request: Request):
         )
 
     return {
-        "status": "success"
+        "status": "success",
+        "mis_response": mis_response
     }
